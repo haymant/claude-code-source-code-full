@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryBundle",
+  "type": "object",
+  "required": ["id", "entries", "meta", "checksum"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "type", "checksum"],
+        "properties": {
+          "key": { "type": "string" },
+          "type": { "type": "string" },
+          "value": { "type": ["string", "object"] },
+          "url": { "type": "string", "format": "uri" },
+          "checksum": { "type": "string" },
+          "size": { "type": "integer", "minimum": 0 },
+          "producer": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["producerAgent"],
+      "properties": {
+        "producerAgent": { "type": "string" },
+        "provenance": {
+          "type": "object",
+          "properties": { "originSessionId": { "type": "string" } },
+          "additionalProperties": true
+        },
+        "ttlSeconds": { "type": "integer", "minimum": 0 },
+        "acl": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "checksum": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArtifactMeta",
+  "type": "object",
+  "required": ["id", "filename", "checksum"],
+  "properties": {
+    "id": { "type": "string" },
+    "filename": { "type": "string" },
+    "mime": { "type": "string" },
+    "size": { "type": "integer", "minimum": 0 },
+    "checksum": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "archived": { "type": "boolean" },
+    "acl": { "type": "array", "items": { "type": "string" } },
+    "producer": { "type": "string" }
+  },
+  "additionalProperties": false
+}
