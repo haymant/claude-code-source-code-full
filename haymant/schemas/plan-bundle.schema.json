@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlanBundle",
+  "type": "object",
+  "required": ["id", "slug", "title", "steps", "meta", "checksum"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "slug": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "estimatedTime": { "type": "string" },
+          "dependencies": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "ref"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["file-snapshot", "memref", "artifact-meta", "plan_file_reference"] },
+          "ref": { "type": "string" }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["producerAgent", "createdAt"],
+      "properties": {
+        "producerAgent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "approvalRequired": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "checksum": { "type": "string" }
+  },
+  "additionalProperties": false
+}
